@@ -246,14 +246,6 @@ void lead_kid_update(void) NONBANKED
 			vel_y = 0;
 		}
 
-		if ((cur_map_ptr[tile_index(pos_x, pos_y - 0b110)] == SWITCH_TILE ||
-		cur_map_ptr[tile_index(pos_x + 0b101, pos_y - 0b110)] == SWITCH_TILE ||
-		cur_map_ptr[tile_index(pos_x - 0b110, pos_y - 0b110)] == SWITCH_TILE)
-		&& (UPSIDE_DOWN)) {
-			UPSIDE_DOWN_FALSE;
-			vel_y = 0;
-		}
-
 		break;
 
 	case DUMP:
@@ -322,6 +314,14 @@ void lk_upside_down_update(void) BANKED
 	cur_map_ptr[tile_index(pos_x, pos_y - 0b111)] == SPIKE_DOWN_TILE ||
 	cur_map_ptr[tile_index(pos_x + 0b110, pos_y)] == SPIKE_RIGHT_TILE)) {
 		take_damage();
+	}
+
+	if ((cur_map_ptr[tile_index(pos_x, pos_y - 0b110)] == SWITCH_TILE ||
+	cur_map_ptr[tile_index(pos_x + 0b101, pos_y - 0b110)] == SWITCH_TILE ||
+	cur_map_ptr[tile_index(pos_x - 0b110, pos_y - 0b110)] == SWITCH_TILE)
+	&& (UPSIDE_DOWN)) {
+		UPSIDE_DOWN_FALSE;
+		vel_y = 0;
 	}
 
 	if (JUMPING) {

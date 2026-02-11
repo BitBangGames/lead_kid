@@ -28,6 +28,7 @@ void restart_from_checkpoint(void)
 void init_level(const Level LEVEL)
 {
 	cur_level = LEVEL;
+	UPSIDE_DOWN_FALSE;
 	HIDE_SNAKEBALL
 	hide_sprites_range(0b100, MAX_HARDWARE_SPRITES);
 	damage = checkpoint_dmg;
@@ -114,8 +115,6 @@ void init_level(const Level LEVEL)
 		set_sprite_1bpp_data(0b1000, 0b101, SPR_BOSS_FUNHOUSE);
 
 		num_solid_tiles = 0b1000;
-
-		UPSIDE_DOWN_FALSE;
 
 		switch (cur_checkpoint) {
 		case 0:
