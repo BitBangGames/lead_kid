@@ -28,7 +28,6 @@ void restart_from_checkpoint(void)
 void init_level(const Level LEVEL)
 {
 	cur_level = LEVEL;
-	UPSIDE_DOWN_FALSE;
 	HIDE_SNAKEBALL
 	hide_sprites_range(0b100, MAX_HARDWARE_SPRITES);
 	damage = checkpoint_dmg;

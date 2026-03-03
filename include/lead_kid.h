@@ -45,10 +45,6 @@ lk_state |= 0b10000;
 HIDE_WIN; \
 lk_state &= ~(0b10000);
 
-#define UPSIDE_DOWN lk_state & 0b100000
-#define UPSIDE_DOWN_TRUE lk_state |= 0b100000
-#define UPSIDE_DOWN_FALSE lk_state &= ~(0b100000)
-
 #define ESCAPE lk_state & 0b1000000
 #define ESCAPE_TRUE lk_state |= 0b1000000
 #define ESCAPE_FALSE lk_state &= ~(0b1000000)
@@ -57,16 +53,13 @@ lk_state &= ~(0b10000);
 #define ON_OFF_SWAPPED_TOGGLE lk_state ^= 0b10000000
 #define ON_OFF_SWAPPED_FALSE lk_state &= ~(0b10000000)
 
-BANKREF_EXTERN(LEAD_KID)
-
 extern const metasprite_t META_LK_IDLE[], META_LK_JUMP[], META_LK_WALK1[], META_LK_WALK2[];
 
 extern uint8_t lk_state, pos_x, pos_y, joy, joy_prev, damage,
 jump_buf, coyote_time, init_pos_x, init_pos_y, checkpoint_dmg;
 extern int8_t vel_y;
 
-void take_damage(void) NONBANKED;
-inline uint16_t tile_index(uint8_t x, uint8_t y) NONBANKED;
-uint8_t is_solid(const uint8_t X, const uint8_t Y) NONBANKED;
-void lead_kid_update(void) NONBANKED;
-void lk_upside_down_update(void) BANKED;
+void take_damage(void);
+inline uint16_t tile_index(uint8_t x, uint8_t y);
+uint8_t is_solid(const uint8_t X, const uint8_t Y);
+void lead_kid_update(void);

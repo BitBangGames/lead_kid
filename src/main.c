@@ -321,7 +321,7 @@ void main(void)
 			break;
 
 		case GAME_STATE:
-			(UPSIDE_DOWN) ? lk_upside_down_update() : lead_kid_update();
+			lead_kid_update();
 			map_update();
 			if (TREASURE_APPEAR)
 				treasure_update();

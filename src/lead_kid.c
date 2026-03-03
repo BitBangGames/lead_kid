@@ -1,5 +1,3 @@
-#pragma bank 255
-
 #include <gbdk/platform.h>
 #include <gbdk/metasprites.h>
 #include <gbdk/far_ptr.h>
@@ -13,8 +11,6 @@
 #include "maps.h"
 #include "map_data.h"
 #include "sfx_data.h"
-
-BANKREF(LEAD_KID)
 
 const metasprite_t META_LK_IDLE[] = {
 	{.dy = -0b1000, .dx = -0b1000, .dtile = 0, .props = 0},
@@ -53,7 +49,7 @@ coyote_time, init_pos_x, init_pos_y, checkpoint_dmg, cur_tile,
 collided, collided_prev;
 int8_t vel_y;
 
-void take_damage(void) NONBANKED
+void take_damage(void)
 {
 	if (!(INVINCIBLE)) {
 		PLAY_SOUND(SFX_DAMAGE);
@@ -72,12 +68,12 @@ void take_damage(void) NONBANKED
 	}
 }
 
-inline uint16_t tile_index(uint8_t x, uint8_t y) NONBANKED
+inline uint16_t tile_index(uint8_t x, uint8_t y)
 {
 	return ((x >> 0b11) + ((y >> 0b11)*0b10100));
 }
 
-uint8_t is_solid(uint8_t x, uint8_t y) NONBANKED
+uint8_t is_solid(uint8_t x, uint8_t y)
 {
 	if (x >= SCREEN_SIZE_X || y >= SCREEN_SIZE_Y)
 		return 0;
@@ -92,7 +88,7 @@ uint8_t is_solid(uint8_t x, uint8_t y) NONBANKED
 	return cur_map_ptr[tile_index(x, y)] < num_solid_tiles;
 }
 
-void move_right(void) NONBANKED
+void move_right(void)
 {
 	for (uint8_t i = 0; i < SPD_X; i++) {
 		if (!is_solid(pos_x + 0b110, pos_y)
@@ -108,7 +104,7 @@ void move_right(void) NONBANKED
 	}
 }
 
-void move_left(void) NONBANKED
+void move_left(void)
 {
 	for (uint8_t i = 0; i < SPD_X; i++) {
 		if (!is_solid(pos_x - 0b111, pos_y)
@@ -124,7 +120,7 @@ void move_left(void) NONBANKED
 	}
 }
 
-void on_off_swap(const uint8_t *map_ptr) NONBANKED
+void on_off_swap(const uint8_t *map_ptr)
 {
 	ON_OFF_SWAPPED_TOGGLE;
 
@@ -140,7 +136,7 @@ void on_off_swap(const uint8_t *map_ptr) NONBANKED
 	}
 }
 
-void jump(void) NONBANKED
+void jump(void)
 {
 	PLAY_SOUND(SFX_JUMP);
 	JUMPING_TRUE;
@@ -150,7 +146,7 @@ void jump(void) NONBANKED
 		on_off_swap(cur_map_ptr);
 }
 
-void lead_kid_update(void) NONBANKED
+void lead_kid_update(void)
 {
 	MOVING_FALSE;
 
@@ -214,14 +210,14 @@ void lead_kid_update(void) NONBANKED
 		if (FLIPPED)
 			FLIPPED_FALSE;
 
-		move_right();
+		(cur_level == FUNHOUSE) ? move_left() : move_right();
 	}
 	if (joy & J_LEFT) {
 		MOVING_TRUE;
 		if (!(FLIPPED))
 			FLIPPED_TRUE;
 
-		move_left();
+		(cur_level == FUNHOUSE) ? move_right() : move_left();
 	}
 
 	switch (cur_level) {
@@ -234,18 +230,6 @@ void lead_kid_update(void) NONBANKED
 		cur_map_ptr[tile_index(pos_x + 0b101, pos_y + 0b110)] == CONVEYOR_RIGHT_TILE ||
 		cur_map_ptr[tile_index(pos_x - 0b110, pos_y + 0b110)] == CONVEYOR_RIGHT_TILE)
 			move_right();
-		
-		break;
-
-	case FUNHOUSE:
-		if ((cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] == SWITCH_TILE ||
-		cur_map_ptr[tile_index(pos_x + 0b101, pos_y + 0b110)] == SWITCH_TILE ||
-		cur_map_ptr[tile_index(pos_x - 0b110, pos_y + 0b110)] == SWITCH_TILE)
-		&& !(UPSIDE_DOWN)) {
-			UPSIDE_DOWN_TRUE;
-			vel_y = 0;
-		}
-
 		break;
 
 	case DUMP:
@@ -297,59 +281,6 @@ void lead_kid_update(void) NONBANKED
 		FLIPPED ? move_metasprite_flipx(
 			META_LK_IDLE, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
 		) : move_metasprite_ex(
-			META_LK_IDLE, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-		);
-	}
-}
-
-void lk_upside_down_update(void) BANKED
-{
-	MOVING_FALSE;
-
-	collided_prev = collided;
-	collided = 0;
-
-	if ((cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] == SPIKE_UP_TILE ||
-	cur_map_ptr[tile_index(pos_x - 0b111, pos_y)] == SPIKE_LEFT_TILE ||
-	cur_map_ptr[tile_index(pos_x, pos_y - 0b111)] == SPIKE_DOWN_TILE ||
-	cur_map_ptr[tile_index(pos_x + 0b110, pos_y)] == SPIKE_RIGHT_TILE)) {
-		take_damage();
-	}
-
-	if ((cur_map_ptr[tile_index(pos_x, pos_y - 0b110)] == SWITCH_TILE ||
-	cur_map_ptr[tile_index(pos_x + 0b101, pos_y - 0b110)] == SWITCH_TILE ||
-	cur_map_ptr[tile_index(pos_x - 0b110, pos_y - 0b110)] == SWITCH_TILE)
-	&& (UPSIDE_DOWN)) {
-		UPSIDE_DOWN_FALSE;
-		vel_y = 0;
-	}
-
-	if (JUMPING) {
-		FLIPPED ? move_metasprite_flipxy(
-			META_LK_JUMP, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-		) : move_metasprite_ex(
-			META_LK_JUMP, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-		);
-
-	} else if (MOVING && (sys_time & 0b1000)) {
-		if (sys_time & 0b10000)
-			FLIPPED ? move_metasprite_flipxy(
-				META_LK_WALK1, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-			) : move_metasprite_flipy(
-				META_LK_WALK1, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-			);
-
-		else
-			FLIPPED ? move_metasprite_flipxy(
-				META_LK_WALK2, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-			) : move_metasprite_flipy(
-				META_LK_WALK2, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-			);
-
-	} else {
-		FLIPPED ? move_metasprite_flipxy(
-			META_LK_IDLE, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
-		) : move_metasprite_flipy(
 			META_LK_IDLE, 0, 0, 0, pos_x + 0b1000, pos_y + 0b10000
 		);
 	}
