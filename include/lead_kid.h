@@ -18,7 +18,6 @@
 #define CONVEYOR_RIGHT_TILE 0b1000
 #define ON_TILE 0b111
 #define OFF_TILE 0b1000
-#define SWITCH_TILE 0b111
 #define SINK_TILE 0b111
 
 #define JUMPING lk_state & 1
