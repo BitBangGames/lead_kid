@@ -113,7 +113,7 @@ void init_level(const Level LEVEL)
 		SWITCH_ROM(BANK(SPR_BOSS_FUNHOUSE));
 		set_sprite_1bpp_data(0b1000, 0b101, SPR_BOSS_FUNHOUSE);
 
-		num_solid_tiles = 0b1000;
+		num_solid_tiles = 0b111;
 
 		switch (cur_checkpoint) {
 		case 0:
