@@ -606,10 +606,19 @@ void init_map(const FAR_PTR MAP) BANKED
 			right_map = NULL;
 			left_map = NULL;
 			top_map = FP(MAP_FUNHOUSE_110);
-			bottom_map = NULL; // FP(MAP_FUNHOUSE_1000);
+			bottom_map = FP(MAP_FUNHOUSE_1000);
 
 			init_pos_x = 0b1011000;
 			init_pos_y = 0b10000;
+
+		} else if (cur_map == FP(MAP_FUNHOUSE_1000)) {
+			right_map = NULL;
+			left_map = NULL; // FP(MAP_FUNHOUSE_1001);
+			top_map = FP(MAP_FUNHOUSE_111);
+			bottom_map = NULL;
+
+			init_pos_x = 0b1100000;
+			init_pos_y = 0b110000;
 
 		}
 
