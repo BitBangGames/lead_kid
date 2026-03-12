@@ -121,6 +121,11 @@ void init_level(const Level LEVEL)
 			init_pos_x = 0b111000;
 			init_pos_y = 0b01010000;
 			break;
+
+		default:
+			cur_map = FP(MAP_FUNHOUSE_1001);
+			init_pos_x = 0b10011000;
+			init_pos_y = 0b1111000;
 		}
 
 		break;
