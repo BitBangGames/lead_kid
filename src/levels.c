@@ -108,8 +108,6 @@ void init_level(const Level LEVEL)
 	case FUNHOUSE:
 		SWITCH_ROM(BANK(BKG_FUNHOUSE));
 		set_bkg_1bpp_data(0, 0b10, BKG_FUNHOUSE);
-		SWITCH_ROM(BANK(BKG_SWITCH));
-		set_bkg_1bpp_data(0b111, 1, BKG_SWITCH);
 		SWITCH_ROM(BANK(SPR_BOSS_FUNHOUSE));
 		set_sprite_1bpp_data(0b1000, 0b101, SPR_BOSS_FUNHOUSE);
 

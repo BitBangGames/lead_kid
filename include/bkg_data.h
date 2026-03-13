@@ -31,8 +31,6 @@ BANKREF_EXTERN(BKG_CURRENT)
 extern const uint8_t BKG_CURRENT[];
 BANKREF_EXTERN(BKG_ON_OFF)
 extern const uint8_t BKG_ON_OFF[];
-BANKREF_EXTERN(BKG_SWITCH)
-extern const uint8_t BKG_SWITCH[];
 BANKREF_EXTERN(BKG_SINK)
 extern const uint8_t BKG_SINK[];
 
