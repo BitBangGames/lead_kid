@@ -660,7 +660,7 @@ void init_map(const FAR_PTR MAP) BANKED
 			top_map = NULL;
 			bottom_map = FP(MAP_FUNHOUSE_1011);
 
-			init_pos_x = 0b111000;
+			init_pos_x = 0b1001000;
 			init_pos_y = 0b1111000;
 
 		}
@@ -673,9 +673,6 @@ void init_map(const FAR_PTR MAP) BANKED
 			left_map = NULL;
 			top_map = NULL;
 			bottom_map = NULL;
-
-			init_pos_x = 0b100000;
-			init_pos_y = 0b1010000;
 
 		}
 
