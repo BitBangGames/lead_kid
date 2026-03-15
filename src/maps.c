@@ -544,8 +544,8 @@ void init_map(const FAR_PTR MAP) BANKED
 	case FUNHOUSE:
 		if (cur_map == FP(MAP_FUNHOUSE_0)) {
 			right_map = FP(MAP_FUNHOUSE_1);
-			left_map = NULL; // last (boss) room
-			top_map = NULL; // penultimate room
+			left_map = NULL; // FP(MAP_FUNHOUSE_1111);
+			top_map = FP(MAP_FUNHOUSE_1110);
 			bottom_map = NULL;
 
 		} else if (cur_map == FP(MAP_FUNHOUSE_1)) {
