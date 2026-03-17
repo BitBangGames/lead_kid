@@ -544,7 +544,7 @@ void init_map(const FAR_PTR MAP) BANKED
 	case FUNHOUSE:
 		if (cur_map == FP(MAP_FUNHOUSE_0)) {
 			right_map = FP(MAP_FUNHOUSE_1);
-			left_map = NULL; // FP(MAP_FUNHOUSE_1111);
+			left_map = FP(MAP_FUNHOUSE_1111);
 			top_map = FP(MAP_FUNHOUSE_1110);
 			bottom_map = NULL;
 
@@ -681,6 +681,23 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_x = 0b1000;
 			init_pos_y = 0b11000;
 
+		} else {
+			cur_checkpoint = 0b10;
+
+			right_map = FP(MAP_FUNHOUSE_0);
+			left_map = NULL;
+			top_map = NULL;
+			bottom_map = NULL;
+
+			boss_width = 0b1100;
+			boss_height = 0b1100;
+			boss_init_pos_x = 0b101000;
+			boss_init_pos_y = 0b111000;
+
+			init_pos_x = 0b1111000;
+			init_pos_y = 0b111000;
+
+			init_boss();
 		}
 
 		break;
