@@ -704,10 +704,19 @@ void init_map(const FAR_PTR MAP) BANKED
 
 	case DUMP:
 		if (cur_map == FP(MAP_DUMP_0)) {
-			right_map = NULL; // FP(MAP_DUMP_1);
+			right_map = FP(MAP_DUMP_1);
 			left_map = NULL;
 			top_map = NULL;
 			bottom_map = NULL;
+
+		} else if (cur_map == FP(MAP_DUMP_1)) {
+			right_map = NULL; // FP(MAP_DUMP_10);
+			left_map = FP(MAP_DUMP_0);
+			top_map = NULL;
+			bottom_map = NULL;
+
+			init_pos_x = 0b10000;
+			init_pos_y = 0b1110000;
 
 		}
 
