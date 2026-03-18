@@ -233,10 +233,8 @@ void lead_kid_update(void)
 		break;
 
 	case DUMP:
-		//if (!(JUMPING) && (sys_time & 1)) {
 		if (cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] == SINK_TILE)
 			pos_y++;
-		//}
 	}
 
 	if (joy & (J_A | J_B) && !(joy_prev & (J_A | J_B))) {
