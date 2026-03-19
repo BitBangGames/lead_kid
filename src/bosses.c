@@ -176,6 +176,10 @@ void init_boss(void) NONBANKED
 		BOSS_PP_LEFT_TRUE;
 		BOSS_PP_UP_FALSE;
 		break;
+
+	case FUNHOUSE:
+		boss_sprite = META_LK_JUMP;
+		break;
 	}
 }
 
@@ -346,6 +350,11 @@ void boss_update(void) BANKED
 		}
 		
 		break;
+
+		case FUNHOUSE:
+			move_metasprite_ex(
+				META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+			);
 	}
 }
 

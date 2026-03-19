@@ -184,7 +184,7 @@ void init_map(const FAR_PTR MAP) BANKED
 
 			right_map = NULL;
 			left_map = NULL;
-			top_map = FP(MAP_FACTORY_1111);
+			top_map = NULL;
 			bottom_map = NULL;
 
 			init_pos_x = 0b1000000;
@@ -360,7 +360,7 @@ void init_map(const FAR_PTR MAP) BANKED
 
 			right_map = NULL;
 			left_map = NULL;
-			top_map = FP(MAP_SEAFLOOR_10000);
+			top_map = NULL;
 			bottom_map = NULL;
 
 			init_pos_x = 0b101000;
@@ -530,7 +530,7 @@ void init_map(const FAR_PTR MAP) BANKED
 
 			right_map = NULL;
 			left_map = NULL;
-			top_map = FP(MAP_POWER_PLANT_1111);
+			top_map = NULL;
 			bottom_map = NULL;
 
 			init_pos_x = 0b100000;
@@ -684,7 +684,7 @@ void init_map(const FAR_PTR MAP) BANKED
 		} else {
 			cur_checkpoint = 0b10;
 
-			right_map = FP(MAP_FUNHOUSE_0);
+			right_map = NULL;
 			left_map = NULL;
 			top_map = NULL;
 			bottom_map = NULL;
@@ -692,7 +692,7 @@ void init_map(const FAR_PTR MAP) BANKED
 			boss_width = 0b1100;
 			boss_height = 0b1100;
 			boss_init_pos_x = 0b101000;
-			boss_init_pos_y = 0b111000;
+			boss_init_pos_y = 0b111010;
 
 			init_pos_x = 0b1111000;
 			init_pos_y = 0b111000;
