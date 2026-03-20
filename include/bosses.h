@@ -14,6 +14,9 @@
 #define BOSS_PP_UP boss_state & 0b1000
 #define BOSS_PP_UP_TRUE boss_state |= 0b1000
 #define BOSS_PP_UP_FALSE boss_state &= ~(0b1000)
+#define BOSS_FLIPPED boss_state & 0b10000
+#define BOSS_FLIPPED_TRUE boss_state |= 0b10000
+#define BOSS_FLIPPED_FALSE boss_state &= ~(0b10000)
 
 #define BOSS_FACTORY_INIT_Y 0b10000
 #define BOSS_FACTORY_FLOOR_POS 0b1111000

@@ -352,9 +352,32 @@ void boss_update(void) BANKED
 		break;
 
 		case FUNHOUSE:
-			move_metasprite_ex(
-				META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
-			);
+			if (pos_y > 0b101000 && (sys_time & 0b1000)) {
+				if (sys_time & 0b10000)
+					BOSS_FLIPPED ? move_metasprite_flipx(
+						META_LK_WALK1, 0b1000, 0, 0b1000, 
+						boss_pos_x + 0b1000, boss_pos_y + 0b10000
+					) : move_metasprite_ex(
+						META_LK_WALK1, 0b1000, 0, 0b1000, 
+						boss_pos_x + 0b1000, boss_pos_y + 0b10000
+					);
+
+				else
+					BOSS_FLIPPED ? move_metasprite_flipx(
+						META_LK_WALK2, 0b1000, 0, 0b1000, 
+						boss_pos_x + 0b1000, boss_pos_y + 0b10000
+					) : move_metasprite_ex(
+						META_LK_WALK2, 0b1000, 0, 0b1000, 
+						boss_pos_x + 0b1000, boss_pos_y + 0b10000
+					);
+
+			} else {
+				BOSS_FLIPPED ? move_metasprite_flipx(
+					META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+				) : move_metasprite_ex(
+					META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+				);
+			}
 	}
 }
 
