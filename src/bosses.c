@@ -352,6 +352,20 @@ void boss_update(void) BANKED
 		break;
 
 		case FUNHOUSE:
+			if (pos_y > 0b101000) {
+				if (boss_dmg_timer > 0) {
+					(boss_hp & 1) ? (BOSS_FLIPPED_TRUE)
+					: (BOSS_FLIPPED_FALSE);
+				}
+				(BOSS_FLIPPED) ? (boss_pos_x -= (0b1001 - boss_hp))
+				: (boss_pos_x += (0b1001 - boss_hp));
+
+				if (boss_pos_x > 0b10001000 || boss_pos_x < 0b11000) {
+					hurt_boss();
+					boss_state ^= (BOSS_FLIPPED);
+				}
+			}
+		
 			if (pos_y > 0b101000 && (sys_time & 0b1000)) {
 				if (sys_time & 0b10000)
 					BOSS_FLIPPED ? move_metasprite_flipx(
