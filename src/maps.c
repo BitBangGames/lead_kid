@@ -710,13 +710,22 @@ void init_map(const FAR_PTR MAP) BANKED
 			bottom_map = NULL;
 
 		} else if (cur_map == FP(MAP_DUMP_1)) {
-			right_map = NULL; // FP(MAP_DUMP_10);
+			right_map = FP(MAP_DUMP_10);
 			left_map = FP(MAP_DUMP_0);
 			top_map = NULL;
 			bottom_map = NULL;
 
 			init_pos_x = 0b10000;
 			init_pos_y = 0b1110000;
+
+		} else if (cur_map == FP(MAP_DUMP_10)) {
+			right_map = NULL;
+			left_map = FP(MAP_DUMP_1);
+			top_map = NULL;
+			bottom_map = NULL; // FP(MAP_DUMP_11);
+
+			init_pos_x = 0b10000;
+			init_pos_y = 0b1001000;
 
 		}
 
