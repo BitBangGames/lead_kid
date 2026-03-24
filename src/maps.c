@@ -747,9 +747,6 @@ void init_map(const FAR_PTR MAP) BANKED
 
 			init_pos_x = 0b110000;
 			init_pos_y = 0b1100000;
-
-			if (ESCAPE && pos_y >= init_pos_y)
-				init_state(LV_CLEAR_STATE);
 		
 		} else if (cur_map == FP(MAP_TOWER_0_ALT)) {
 			treasure_pos_x = 0b1010000;
@@ -760,6 +757,9 @@ void init_map(const FAR_PTR MAP) BANKED
 			top_map = FP(MAP_TOWER_1);
 			bottom_map = NULL;
 
+			if (pos_y >= init_pos_y)
+				init_state(LV_CLEAR_STATE);
+
 		} else if (cur_map == FP(MAP_TOWER_1)) {
 			top_map = FP(MAP_TOWER_10);
 			bottom_map = FP(MAP_TOWER_0);
@@ -769,7 +769,7 @@ void init_map(const FAR_PTR MAP) BANKED
 			bottom_map = FP(MAP_TOWER_1);
 
 			init_pos_x = 0b10010000;
-			init_pos_y = 0b10000000;
+			init_pos_y = 0b1111000;
 			
 		} else if (cur_map == FP(MAP_TOWER_11)) {
 			top_map = NULL; // FP(MAP_TOWER_100);
