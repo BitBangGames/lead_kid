@@ -233,8 +233,7 @@ void lead_kid_update(void)
 		break;
 
 	case DUMP:
-		if ((sys_time & 0b11)
-		&& cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] == SINK_TILE) {
+		if (cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] == SINK_TILE) {
 			pos_y++;
 
 			if (cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] != SINK_TILE)
