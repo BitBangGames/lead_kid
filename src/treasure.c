@@ -33,6 +33,6 @@ void treasure_update(void)
 		PLAY_SOUND(SFX_TREASURE);
 		TREASURE_APPEAR_FALSE
 		P_RANK_TRUE
-		delay(0b1000000000);
+		delay(0b10000000000);
 	}
 }
