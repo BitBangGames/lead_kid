@@ -731,7 +731,16 @@ void init_map(const FAR_PTR MAP) BANKED
 			right_map = NULL;
 			left_map = NULL;
 			top_map = FP(MAP_DUMP_10);
-			bottom_map = NULL; // FP(MAP_DUMP_100);
+			bottom_map = FP(MAP_DUMP_100);
+
+			init_pos_x = 0b1110000;
+			init_pos_y = 0b10000;
+
+		} else if (cur_map == FP(MAP_DUMP_100)) {
+			right_map = NULL;
+			left_map = NULL;
+			top_map = FP(MAP_DUMP_11);
+			bottom_map = NULL; // FP(MAP_DUMP_101);
 
 			init_pos_x = 0b1110000;
 			init_pos_y = 0b10000;
