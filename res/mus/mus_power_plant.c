@@ -1770,12 +1770,12 @@ static const unsigned char P10[] = {
     DN(___,0,0x000),
     DN(___,0,0x000),
     DN(___,0,0x000),
-    DN(G_3,1,0x280),
+    DN(C_5,1,0x2FF),
     DN(G_3,2,0x000),
     DN(___,0,0x000),
     DN(___,0,0x000),
+    DN(C_5,1,0x2FF),
     DN(Fs3,2,0x000),
-    DN(___,0,0x000),
     DN(___,0,0x000),
     DN(___,0,0x000),
     DN(C_5,1,0x2FF),
@@ -2408,9 +2408,9 @@ static const hUGEWaveInstr_t wave_instruments[] = {
     {63,32,13,0,128},
 };
 static const hUGENoiseInstr_t noise_instruments[] = {
-    {113,0,0,0,0},
-    {241,0,0,0,0},
-    {242,0,0,0,0},
+    {113,0,63,0,0},
+    {241,0,63,0,0},
+    {242,0,63,0,0},
 };
 
 static const unsigned char waves[] = {
@@ -2430,5 +2430,5 @@ static const unsigned char waves[] = {
     0,17,34,51,68,85,102,119,136,153,170,187,204,221,238,255,
 };
 
-BANKREF(MUS_POWER_PLANT)
+const void __at(255) __bank_MUS_POWER_PLANT;
 const hUGESong_t MUS_POWER_PLANT = {3, &order_cnt, order1, order2, order3,order4, duty_instruments, wave_instruments, noise_instruments, NULL, waves};
