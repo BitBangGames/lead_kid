@@ -485,8 +485,8 @@ void init_map(const FAR_PTR MAP) BANKED
 			top_map = NULL;
 			bottom_map = FP(MAP_POWER_PLANT_1101);
 
-			init_pos_x = 0b11000;
-			init_pos_y = 0b110000;
+			init_pos_x = 0b1000;
+			init_pos_y = 0b111000;
 			
 		} else if (cur_map == FP(MAP_POWER_PLANT_1101)) {
 			right_map = NULL;

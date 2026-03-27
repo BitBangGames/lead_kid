@@ -2408,9 +2408,9 @@ static const hUGEWaveInstr_t wave_instruments[] = {
     {63,32,13,0,128},
 };
 static const hUGENoiseInstr_t noise_instruments[] = {
-    {113,0,63,0,0},
-    {241,0,63,0,0},
-    {242,0,63,0,0},
+    {113,0,0,0,0},
+    {241,0,0,0,0},
+    {242,0,0,0,0},
 };
 
 static const unsigned char waves[] = {
