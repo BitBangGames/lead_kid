@@ -754,6 +754,17 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_x = 0b100000;
 			init_pos_y = 0b11000;
 
+		//} else if (cur_map == FP(MAP_DUMP_110)) {
+		//	checkpoint_update();
+		
+		//	right_map = NULL;
+		//	left_map = NULL;
+		//	top_map = NULL;
+		//	bottom_map = NULL;
+
+		//	init_pos_x = 0b100000;
+		//	init_pos_y = 0b11000;
+
 		}
 
 		break;
