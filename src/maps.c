@@ -790,55 +790,58 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b1111000;
 			
 		} else if (cur_map == FP(MAP_TOWER_11)) {
-			top_map = NULL; // FP(MAP_TOWER_100);
+			top_map = FP(MAP_TOWER_100);
 			bottom_map = FP(MAP_TOWER_10);
 
 			init_pos_x = 0b110000;
 			init_pos_y = 0b10001000;
 			
-		// } else if (cur_map == FP(MAP_TOWER_100)) {
-		// 	top_map = FP(MAP_TOWER_101);
-		// 	bottom_map = FP(MAP_TOWER_11);
+		} else if (cur_map == FP(MAP_TOWER_100)) {
+			top_map = NULL; // FP(MAP_TOWER_101);
+			bottom_map = FP(MAP_TOWER_11);
+
+			init_pos_x = 0b1010000;
+			init_pos_y = 0b1110000;
 			
-		// } else if (cur_map == FP(MAP_TOWER_101)) {
-		// 	top_map = FP(MAP_TOWER_110);
-		// 	bottom_map = FP(MAP_TOWER_100);
+		//} else if (cur_map == FP(MAP_TOWER_101)) {
+		//	top_map = FP(MAP_TOWER_110);
+		//	bottom_map = FP(MAP_TOWER_100);
 			
-		// } else if (cur_map == FP(MAP_TOWER_110)) {
-		// 	top_map = FP(MAP_TOWER_111);
-		// 	bottom_map = FP(MAP_TOWER_101);
+		//} else if (cur_map == FP(MAP_TOWER_110)) {
+		//	top_map = FP(MAP_TOWER_111);
+		//	bottom_map = FP(MAP_TOWER_101);
 			
-		// } else if (cur_map == FP(MAP_TOWER_111)) {
-		// 	top_map = FP(MAP_TOWER_1000);
-		// 	bottom_map = FP(MAP_TOWER_110);
+		//} else if (cur_map == FP(MAP_TOWER_111)) {
+		//	top_map = FP(MAP_TOWER_1000);
+		//	bottom_map = FP(MAP_TOWER_110);
 			
-		// } else if (cur_map == FP(MAP_TOWER_1000)) {
-		// 	top_map = FP(MAP_TOWER_1001);
-		// 	bottom_map = FP(MAP_TOWER_111);
+		//} else if (cur_map == FP(MAP_TOWER_1000)) {
+		//	top_map = FP(MAP_TOWER_1001);
+		//	bottom_map = FP(MAP_TOWER_111);
 			
-		// } else if (cur_map == FP(MAP_TOWER_1001)) {
-		// 	top_map = FP(MAP_TOWER_1010);
-		// 	bottom_map = FP(MAP_TOWER_1000);
+		//} else if (cur_map == FP(MAP_TOWER_1001)) {
+		//	top_map = FP(MAP_TOWER_1010);
+		//	bottom_map = FP(MAP_TOWER_1000);
 			
-		// } else if (cur_map == FP(MAP_TOWER_1010)) {
-		// 	top_map = FP(MAP_TOWER_1011);
-		// 	bottom_map = FP(MAP_TOWER_1001);
+		//} else if (cur_map == FP(MAP_TOWER_1010)) {
+		//	top_map = FP(MAP_TOWER_1011);
+		//	bottom_map = FP(MAP_TOWER_1001);
 			
-		// } else if (cur_map == FP(MAP_TOWER_1011)) {
-		// 	top_map = FP(MAP_TOWER_1100);
-		// 	bottom_map = FP(MAP_TOWER_1010);
+		//} else if (cur_map == FP(MAP_TOWER_1011)) {
+		//	top_map = FP(MAP_TOWER_1100);
+		//	bottom_map = FP(MAP_TOWER_1010);
 			
-		// } else if (cur_map == FP(MAP_TOWER_1100)) {
-		// 	top_map = FP(MAP_TOWER_1101);
-		// 	bottom_map = FP(MAP_TOWER_1011);
+		//} else if (cur_map == FP(MAP_TOWER_1100)) {
+		//	top_map = FP(MAP_TOWER_1101);
+		//	bottom_map = FP(MAP_TOWER_1011);
 			
-		// } else if (cur_map == FP(MAP_TOWER_1101)) {
-		// 	top_map = FP(MAP_TOWER_1110);
-		// 	bottom_map = FP(MAP_TOWER_1100);
+		//} else if (cur_map == FP(MAP_TOWER_1101)) {
+		//	top_map = FP(MAP_TOWER_1110);
+		//	bottom_map = FP(MAP_TOWER_1100);
 			
-		// } else if (cur_map == FP(MAP_TOWER_1110)) {
-		// 	top_map = FP(MAP_TOWER_1111);
-		// 	bottom_map = FP(MAP_TOWER_1101);
+		//} else if (cur_map == FP(MAP_TOWER_1110)) {
+		//	top_map = FP(MAP_TOWER_1111);
+		//	bottom_map = FP(MAP_TOWER_1101);
 			
 		} else {
 			top_map = NULL;
