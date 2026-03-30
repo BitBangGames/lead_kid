@@ -749,21 +749,26 @@ void init_map(const FAR_PTR MAP) BANKED
 			right_map = NULL;
 			left_map = NULL;
 			top_map = FP(MAP_DUMP_100);
-			bottom_map = NULL; // FP(MAP_DUMP_110);
+			bottom_map = FP(MAP_DUMP_110);
 
 			init_pos_x = 0b100000;
 			init_pos_y = 0b11000;
 
-		//} else if (cur_map == FP(MAP_DUMP_110)) {
-		//	checkpoint_update();
-		
-		//	right_map = NULL;
-		//	left_map = NULL;
-		//	top_map = NULL;
-		//	bottom_map = NULL;
+		} else if (cur_map == FP(MAP_DUMP_110)) {
+			checkpoint_update();
 
-		//	init_pos_x = 0b100000;
-		//	init_pos_y = 0b11000;
+			treasure_pos_x = 0b10010000;
+			treasure_pos_y = 0b10000;
+			if (!(P_RANK) && damage == 0)
+				TREASURE_APPEAR_TRUE;
+		
+			right_map = NULL;
+			left_map = NULL;
+			top_map = FP(MAP_DUMP_101);
+			bottom_map = NULL; //FP(MAP_DUMP_111);
+
+			init_pos_x = 0b1110000;
+			init_pos_y = 0b101000;
 
 		}
 

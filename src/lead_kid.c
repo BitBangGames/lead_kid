@@ -236,8 +236,9 @@ void lead_kid_update(void)
 		if ((MOVING) && cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] == SINK_TILE) {
 			pos_y++;
 
-			if (cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] != SINK_TILE)
-				jump();
+			if (cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] > num_solid_tiles
+			|| (pos_y >= (SCREEN_SIZE_Y - 0b1000)))
+				pos_y += 0b10000;
 		}
 	}
 
