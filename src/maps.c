@@ -763,12 +763,21 @@ void init_map(const FAR_PTR MAP) BANKED
 				TREASURE_APPEAR_TRUE;
 		
 			right_map = NULL;
-			left_map = NULL;
+			left_map = FP(MAP_DUMP_111);
 			top_map = FP(MAP_DUMP_101);
-			bottom_map = NULL; //FP(MAP_DUMP_111);
+			bottom_map = NULL;
 
 			init_pos_x = 0b1110000;
 			init_pos_y = 0b101000;
+
+		} else if (cur_map == FP(MAP_DUMP_111)) {
+			right_map = FP(MAP_DUMP_110);
+			left_map = NULL;
+			top_map = NULL; //FP(MAP_DUMP_1000);
+			bottom_map = NULL;
+
+			init_pos_x = 0b10011000;
+			init_pos_y = 0b1111000;
 
 		}
 
