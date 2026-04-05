@@ -159,6 +159,8 @@ BANKREF_EXTERN(MAP_DUMP_111)
 extern const uint8_t MAP_DUMP_111[];
 BANKREF_EXTERN(MAP_DUMP_1000)
 extern const uint8_t MAP_DUMP_1000[];
+BANKREF_EXTERN(MAP_DUMP_1001)
+extern const uint8_t MAP_DUMP_1001[];
 
 BANKREF_EXTERN(MAP_TOWER_0)
 extern const uint8_t MAP_TOWER_0[];
