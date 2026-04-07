@@ -863,15 +863,18 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b1110000;
 			
 		} else if (cur_map == FP(MAP_TOWER_110)) {
-			top_map = NULL; //FP(MAP_TOWER_111);
+			top_map = FP(MAP_TOWER_111);
 			bottom_map = FP(MAP_TOWER_101);
 
 			init_pos_x = 0b111000;
 			init_pos_y = 0b1110000;
 			
-		//} else if (cur_map == FP(MAP_TOWER_111)) {
-		//	top_map = FP(MAP_TOWER_1000);
-		//	bottom_map = FP(MAP_TOWER_110);
+		} else if (cur_map == FP(MAP_TOWER_111)) {
+			top_map = NULL; //FP(MAP_TOWER_1000);
+			bottom_map = FP(MAP_TOWER_110);
+
+			init_pos_x = 0b10001000;
+			init_pos_y = 0b1101000;
 			
 		//} else if (cur_map == FP(MAP_TOWER_1000)) {
 		//	top_map = FP(MAP_TOWER_1001);
