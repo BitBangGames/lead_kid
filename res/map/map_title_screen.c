@@ -22,6 +22,10 @@
 
 */
 
+#define MAP_TITLE_SCREENWidth 20
+#define MAP_TITLE_SCREENHeight 18
+#define MAP_TITLE_SCREENBank 255
+
 BANKREF(MAP_TITLE_SCREEN)
 const unsigned char MAP_TITLE_SCREEN[] =
 {

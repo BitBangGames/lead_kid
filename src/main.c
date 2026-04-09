@@ -113,11 +113,18 @@ void init_state(const State STATE)
 	case TITLE_STATE:
 		SWITCH_ROM(BANK(BKG_TITLE_SCREEN));
 		set_bkg_1bpp_data(0, 0b10011, BKG_TITLE_SCREEN);
+		SWITCH_ROM(BANK(BKG_LK_SLEEP));
+		set_bkg_1bpp_data(0b10011, 0b1000, BKG_LK_SLEEP);
 		SWITCH_ROM(BANK(BKG_NUMBERS));
 		set_bkg_1bpp_data(0b110000, 0b1010, BKG_NUMBERS);
 
-		SWITCH_ROM(BANK(MAP_TITLE_SCREEN));
-		set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_TITLE_SCREEN);
+		if ((lv_p_ranks & 0b111111) == 0b111111) {
+			SWITCH_ROM(BANK(MAP_TITLE_SCREEN_COMPLETE));
+			set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_TITLE_SCREEN_COMPLETE);
+		} else {
+			SWITCH_ROM(BANK(MAP_TITLE_SCREEN));
+			set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_TITLE_SCREEN);
+		}
 
 		write_text(1, 0b10000, "2026 StudioGuma");
 		write_text(0, 0, "v0p1");
