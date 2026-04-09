@@ -690,7 +690,7 @@ void init_map(const FAR_PTR MAP) BANKED
 			bottom_map = NULL;
 
 			boss_width = 0b1100;
-			boss_height = 0b1100;
+			boss_height = 0b1000;
 			boss_init_pos_x = 0b101000;
 			boss_init_pos_y = 0b111010;
 
