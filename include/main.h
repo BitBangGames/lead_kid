@@ -2,15 +2,6 @@
 
 #define DEBUG "Wow, you just 100%ed the game!"
 
-// #define TITLE_STATE 0
-// #define GAME_STATE 1
-// #define OPTIONS_STATE 0b10
-// #define PAUSE_STATE 0b11
-// #define LV_SEL_STATE 0b100
-// #define LV_CLEAR_STATE 0b101
-// #define ENDING_STATE 0b110
-// #define CREDITS_STATE 0b111
-
 #define LV_CLEAR_TIMER_MAX 0b11000000
 
 #define OPT_MUSIC 1
