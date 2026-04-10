@@ -111,6 +111,10 @@ void init_state(const State STATE)
 
 	switch (cur_state) {
 	case TITLE_STATE:
+		HIDE_SPRITES;
+		HIDE_WIN;
+		HIDE_BKG;
+		
 		SWITCH_ROM(BANK(BKG_TITLE_SCREEN));
 		set_bkg_1bpp_data(0, 0b10011, BKG_TITLE_SCREEN);
 		SWITCH_ROM(BANK(BKG_LK_SLEEP));
@@ -468,7 +472,10 @@ void main(void)
 
 			if (lv_clear_timer == (P_RANK ? LV_CLEAR_TIMER_MAX << 1 : LV_CLEAR_TIMER_MAX)) {
 				lv_clear_timer = 0;
-				init_state(LV_SEL_STATE);
+				if ((lv_p_ranks & 0b111111) == 0b111111)
+					init_state(TITLE_STATE);
+				else
+					init_state(LV_SEL_STATE);
 			}
 		}
 
