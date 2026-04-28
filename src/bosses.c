@@ -352,26 +352,35 @@ void boss_update(void) BANKED
 		
 		break;
 
-		case FUNHOUSE:
-			if (pos_y >= 0b111010) {
-				if (boss_dmg_timer > 0) {
-					(boss_hp & 1) ? (BOSS_FLIPPED_TRUE)
-					: (BOSS_FLIPPED_FALSE);
-				}
-				(BOSS_FLIPPED) ? (boss_pos_x -= (0b1001 - boss_hp))
-				: (boss_pos_x += (0b1001 - boss_hp));
-
-				if (boss_pos_x > 0b10001000 || boss_pos_x < 0b11000) {
-					hurt_boss();
-					boss_state ^= (BOSS_FLIPPED);
-				}
+	case FUNHOUSE:
+		if (pos_y >= 0b111010) {
+			if (boss_dmg_timer > 0) {
+				(boss_hp & 1) ? (BOSS_FLIPPED_TRUE)
+				: (BOSS_FLIPPED_FALSE);
 			}
-		
-			BOSS_FLIPPED ? move_metasprite_flipx(
-				META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
-			) : move_metasprite_ex(
-				META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
-			);
+			(BOSS_FLIPPED) ? (boss_pos_x -= (0b1001 - boss_hp))
+			: (boss_pos_x += (0b1001 - boss_hp));
+
+			if (boss_pos_x > 0b10001000 || boss_pos_x < 0b11000) {
+				hurt_boss();
+				boss_state ^= (BOSS_FLIPPED);
+			}
+		}
+	
+		BOSS_FLIPPED ? move_metasprite_flipx(
+			META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+		) : move_metasprite_ex(
+			META_LK_IDLE, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+		);
+
+		break;
+
+	case DUMP:
+		move_metasprite_flipx(
+			META_BOSS_DUMP, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+		);	
+
+		break;
 	}
 }
 
