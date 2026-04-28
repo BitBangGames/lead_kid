@@ -810,11 +810,28 @@ void init_map(const FAR_PTR MAP) BANKED
 			right_map = NULL;
 			left_map = FP(MAP_DUMP_1010);
 			top_map = NULL;
-			bottom_map = NULL; //FP(MAP_DUMP_1100);
+			bottom_map = FP(MAP_DUMP_1100);
 
 			init_pos_x = 0b1000;
 			init_pos_y = 0b10000000;
 
+		} else {
+			cur_checkpoint = 0b10;
+
+			right_map = NULL;
+			left_map = NULL;
+			top_map = FP(MAP_DUMP_1011);
+			bottom_map = NULL;
+
+			boss_width = 0b100000;
+			boss_height = 0b100000;
+			boss_init_pos_x = 0b1010000;
+			boss_init_pos_y = 0b1010000;
+
+			init_pos_x = 0b10010000;
+			init_pos_y = 0b1011000;
+
+			init_boss();
 		}
 
 		break;
