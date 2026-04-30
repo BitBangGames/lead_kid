@@ -3,6 +3,7 @@
 #include <gbdk/platform.h>
 #include <gbdk/metasprites.h>
 #include <gbdk/far_ptr.h>
+#include <rand.h>
 
 #include "sfxplayer.h"
 #include "hUGEDriver.h"
@@ -181,6 +182,9 @@ void init_boss(void) NONBANKED
 	case FUNHOUSE:
 		boss_sprite = META_LK_JUMP;
 		break;
+
+	case DUMP:
+		boss_sprite = META_BOSS_DUMP_HURT;
 	}
 }
 
@@ -376,6 +380,26 @@ void boss_update(void) BANKED
 		break;
 
 	case DUMP:
+		if (MOVING || JUMPING) {
+			boss_pos_x++;
+
+		} else {
+			(rand() & 1) ? (boss_pos_x++) : (boss_pos_x--);
+
+			if (!(sys_time & 0b1111))
+				boss_pos_y++;
+		}
+
+		if (is_solid(boss_pos_x - boss_width, boss_pos_y))
+			boss_pos_x += 0b10;
+		if (is_solid(boss_pos_x + boss_width, boss_pos_y))
+			boss_pos_x -= 0b10;
+
+		if (boss_pos_y + (boss_height >> 1) >= 0b10000000) {
+			PLAY_SOUND(SFX_BOSS_DMG);
+			init_state(LV_CLEAR_STATE);
+		}
+
 		move_metasprite_flipx(
 			META_BOSS_DUMP, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
 		);	
