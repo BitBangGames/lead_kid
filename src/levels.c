@@ -147,7 +147,7 @@ void init_level(const Level LEVEL)
 			break;
 
 		default:
-			cur_map = FP(MAP_DUMP_1100);
+			cur_map = FP(MAP_DUMP_110);
 			init_pos_x = 0b1110000;
 			init_pos_y = 0b101000;
 		}

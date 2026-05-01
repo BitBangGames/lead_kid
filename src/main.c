@@ -356,6 +356,7 @@ void main(void)
 			if (joy & J_SELECT && !(joy_prev & J_SELECT)) {
 				if (cur_checkpoint > 1)
 					cur_checkpoint = 1;
+				checkpoint_dmg = damage;
 				restart_from_checkpoint();
 			}
 
