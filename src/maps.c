@@ -19,6 +19,7 @@ BANKREF(MAPS)
 inline void checkpoint_update(void) NONBANKED
 {
 	cur_checkpoint = 1;
+	checkpoint_dmg = damage;
 	hide_sprites_range(0b100, MAX_HARDWARE_SPRITES);
 }
 
