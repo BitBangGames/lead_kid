@@ -255,6 +255,7 @@ void main(void)
 		options = 0b11;
 		lv_clears = 0;
 		lv_p_ranks = 0;
+		deaths = 0;
 	}
 
 	#ifdef DEBUG

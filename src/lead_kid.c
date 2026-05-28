@@ -55,6 +55,7 @@ void take_damage(void)
 		PLAY_SOUND(SFX_DAMAGE);
 		if (damage < UINT8_MAX)
 			damage++;
+		deaths++;
 		TREASURE_APPEAR_FALSE
 		P_RANK_FALSE
 		delay(0b100000000);
