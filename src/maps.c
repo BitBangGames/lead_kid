@@ -913,15 +913,18 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b1101000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1000)) {
-			top_map = NULL; //FP(MAP_TOWER_1001);
+			top_map = FP(MAP_TOWER_1001);
 			bottom_map = FP(MAP_TOWER_111);
 
 			init_pos_x = 0b1110000;
 			init_pos_y = 0b1111000;
 			
-		//} else if (cur_map == FP(MAP_TOWER_1001)) {
-		//	top_map = FP(MAP_TOWER_1010);
-		//	bottom_map = FP(MAP_TOWER_1000);
+		} else if (cur_map == FP(MAP_TOWER_1001)) {
+			top_map = NULL; //FP(MAP_TOWER_1010);
+			bottom_map = FP(MAP_TOWER_1000);
+
+			init_pos_x = 0b1001000;
+			init_pos_y = 0b1100000;
 			
 		//} else if (cur_map == FP(MAP_TOWER_1010)) {
 		//	top_map = FP(MAP_TOWER_1011);
@@ -935,17 +938,23 @@ void init_map(const FAR_PTR MAP) BANKED
 		//	top_map = FP(MAP_TOWER_1101);
 		//	bottom_map = FP(MAP_TOWER_1011);
 			
-		//} else if (cur_map == FP(MAP_TOWER_1101)) {
-		//	top_map = FP(MAP_TOWER_1110);
-		//	bottom_map = FP(MAP_TOWER_1100);
+		} else if (cur_map == FP(MAP_TOWER_1101)) {
+			top_map = FP(MAP_TOWER_1110);
+			bottom_map = NULL; //FP(MAP_TOWER_1100);
+
+			init_pos_x = 0b10000000;
+			init_pos_y = 0b1101000;
 			
-		//} else if (cur_map == FP(MAP_TOWER_1110)) {
-		//	top_map = FP(MAP_TOWER_1111);
-		//	bottom_map = FP(MAP_TOWER_1101);
+		} else if (cur_map == FP(MAP_TOWER_1110)) {
+			top_map = FP(MAP_TOWER_1111);
+			bottom_map = FP(MAP_TOWER_1101);
+
+			init_pos_x = 0b10001000;
+			init_pos_y = 0b10001000;
 			
 		} else {
 			top_map = NULL;
-			bottom_map = NULL; // FP(MAP_TOWER_1110);
+			bottom_map = FP(MAP_TOWER_1110);
 
 			init_pos_x = 0b1010000;
 			init_pos_y = 0b1011000;
