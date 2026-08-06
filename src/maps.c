@@ -863,92 +863,89 @@ void init_map(const FAR_PTR MAP) BANKED
 			top_map = FP(MAP_TOWER_1);
 			bottom_map = NULL;
 
-			if (pos_x >= SCREEN_SIZE_X)
-				init_state(LV_CLEAR_STATE);
-
 			init_pos_x = 0b110000;
 			init_pos_y = 0b1100000;
 
 		} else if (cur_map == FP(MAP_TOWER_1)) {
 			top_map = FP(MAP_TOWER_10);
-			bottom_map = (ESCAPE) ? FP(MAP_TOWER_0_ALT) : FP(MAP_TOWER_0);
+			bottom_map = FP(MAP_TOWER_0);
 
 		} else if (cur_map == FP(MAP_TOWER_10)) {
 			top_map = FP(MAP_TOWER_11);
 			bottom_map = FP(MAP_TOWER_1);
 
-			init_pos_x = (ESCAPE) ? 0b111000 : 0b10010000;
-			init_pos_y = (ESCAPE) ? 0b11000 : 0b1111000;
+			init_pos_x = 0b10010000;
+			init_pos_y = 0b1111000;
 			
 		} else if (cur_map == FP(MAP_TOWER_11)) {
 			top_map = FP(MAP_TOWER_100);
 			bottom_map = FP(MAP_TOWER_10);
 
 			init_pos_x = 0b110000;
-			init_pos_y = (ESCAPE) ? 0b1000 : 0b10001000;
+			init_pos_y = 0b10001000;
 			
 		} else if (cur_map == FP(MAP_TOWER_100)) {
 			top_map = FP(MAP_TOWER_101);
 			bottom_map = FP(MAP_TOWER_11);
 
-			init_pos_x = (ESCAPE) ? 0b1101000 : 0b1010000;
-			init_pos_y = (ESCAPE) ? 0b1000000 : 0b1110000;
+			init_pos_x = 0b1010000;
+			init_pos_y = 0b1110000;
 			
 		} else if (cur_map == FP(MAP_TOWER_101)) {
 			top_map = FP(MAP_TOWER_110);
 			bottom_map = FP(MAP_TOWER_100);
 
-			init_pos_x = (ESCAPE) ? 0b101000 : 0b1011000;
-			init_pos_y = (ESCAPE) ? 0b100000 : 0b1111000;
+			init_pos_x = 0b1011000;
+			init_pos_y = 0b1111000;
 			
 		} else if (cur_map == FP(MAP_TOWER_110)) {
 			top_map = FP(MAP_TOWER_111);
 			bottom_map = FP(MAP_TOWER_101);
 
-			init_pos_x = (ESCAPE) ? 0b10001000 : 0b111000;
-			init_pos_y = (ESCAPE) ? 0b100000 : 0b1110000;
+			init_pos_x = 0b111000;
+			init_pos_y = 0b1110000;
 			
 		} else if (cur_map == FP(MAP_TOWER_111)) {
 			top_map = FP(MAP_TOWER_1000);
 			bottom_map = FP(MAP_TOWER_110);
 
-			init_pos_x = (ESCAPE) ? 0b1111000 : 0b10000000;
-			init_pos_y = (ESCAPE) ? 0b1000 : 0b1111000;
+			init_pos_x = 0b10000000;
+			init_pos_y = 0b1110000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1000)) {
 			top_map = FP(MAP_TOWER_1001);
 			bottom_map = FP(MAP_TOWER_111);
 
-			init_pos_x = (ESCAPE) ? 0b1001000 : 0b1110000;
-			init_pos_y = (ESCAPE) ? 0b1110000 : 0b1111000;
+			init_pos_x = 0b1110000;
+			init_pos_y = 0b1111000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1001)) {
 			top_map = FP(MAP_TOWER_1010);
 			bottom_map = FP(MAP_TOWER_1000);
 
-			init_pos_x = (ESCAPE) ? 0b101000 : 0b1001000;
-			init_pos_y = (ESCAPE) ? 0b101000 : 0b1100000;
+			init_pos_x = 0b1001000;
+			init_pos_y = 0b1100000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1010)) {
 			top_map = FP(MAP_TOWER_1011);
 			bottom_map = FP(MAP_TOWER_1001);
 
-			init_pos_x = (ESCAPE) ? 0b11000 : 0b1111000;
-			init_pos_y = (ESCAPE) ? 0b100000 : 0b1100000;
+			init_pos_x = 0b1111000;
+			init_pos_y = 0b1100000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1011)) {
 			top_map = FP(MAP_TOWER_1100);
 			bottom_map = FP(MAP_TOWER_1010);
 
-			init_pos_x = (ESCAPE) ? 0b11000 : 0b100000;
-			init_pos_y = (ESCAPE) ? 0b1000 : 0b1010000;
+			init_pos_x = 0b100000;
+			init_pos_y = 0b1010000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1100)) {
 			top_map = FP(MAP_TOWER_1101);
-			bottom_map = FP(MAP_TOWER_1011);
+			bottom_map = (ESCAPE) ? FP(MAP_TOWER_0_ALT) : FP(MAP_TOWER_1011);
 
 			init_pos_x = 0b10010000;
-			init_pos_y = (ESCAPE) ? 0b100000 : 0b1111000;
+			init_pos_y = 0b1111000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1101)) {
 			top_map = FP(MAP_TOWER_1110);
@@ -961,14 +958,14 @@ void init_map(const FAR_PTR MAP) BANKED
 			top_map = FP(MAP_TOWER_1111);
 			bottom_map = FP(MAP_TOWER_1101);
 
-			init_pos_x = 0b10001000;
+			init_pos_x = (ESCAPE) ? 0b1010000 :0b10001000;
 			init_pos_y = (ESCAPE) ? 0b1000 : 0b10001000;
 			
 		} else {
 			top_map = NULL;
 			bottom_map = FP(MAP_TOWER_1110);
 
-			init_pos_x = 0b1010000;
+			init_pos_x = 0b111000;
 			init_pos_y = 0b1011000;
 
 			ESCAPE_TRUE;
