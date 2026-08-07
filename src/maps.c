@@ -930,7 +930,7 @@ void init_map(const FAR_PTR MAP) BANKED
 			top_map = FP(MAP_TOWER_1011);
 			bottom_map = FP(MAP_TOWER_1001);
 
-			init_pos_x = 0b1111000;
+			init_pos_x = 0b1001000;
 			init_pos_y = 0b1100000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1011)) {
