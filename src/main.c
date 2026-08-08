@@ -1,6 +1,6 @@
 /*
 Lead Kid
-Copyright (C) 2026 StudioGuma
+Copyright (C) 2026 Bit Bang Games
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -130,7 +130,8 @@ void init_state(const State STATE)
 			set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_TITLE_SCREEN);
 		}
 
-		write_text(1, 0b10000, "2026 StudioGuma");
+		write_text(0b1000, 0b1111, "2026");
+		write_text(0b10, 0b10000, "Bit Bang Games");
 		write_text(0, 0, "v0p1");
 		write_text(0, 1, "Code GPLv3");
 
