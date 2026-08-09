@@ -150,6 +150,22 @@ const metasprite_t META_BOSS_DUMP_HURT[] = {
 	METASPR_TERM
 };
 
+const metasprite_t META_DR_AGON[] = {
+	{.dy = -0b1000, .dx = -0b1000, .dtile = 0, .props = 0},
+	{.dy = 0b1000, .dx = 0, .dtile = 1, .props = 0},
+	{.dy = -0b1000, .dx = 0b1000, .dtile = 0, .props = S_FLIPX},
+	{.dy = 0b1000, .dx = 0, .dtile = 1, .props = S_FLIPX},
+	METASPR_TERM
+};
+
+const metasprite_t META_DR_AGON_PANIC[] = {
+	{.dy = -0b1000, .dx = -0b1000, .dtile = 0b10, .props = 0},
+	{.dy = 0b1000, .dx = 0, .dtile = 0b11, .props = 0},
+	{.dy = -0b1000, .dx = 0b1000, .dtile = 0b100, .props = S_FLIPX},
+	{.dy = 0b1000, .dx = 0, .dtile = 0b11, .props = S_FLIPX},
+	METASPR_TERM
+};
+
 void init_boss(void) NONBANKED
 {
 	if (just_paused == 0) {
@@ -405,12 +421,23 @@ void boss_update(void) BANKED
 		);	
 
 		break;
+
+	default:
+		if (ESCAPE)
+			move_metasprite_ex(
+				META_DR_AGON_PANIC, 0b1000, ((sys_time & 0b10000) ? S_FLIPX : 0), 
+				0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+			);
+
+		else
+			move_metasprite_ex(
+				META_DR_AGON, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+			);
 	}
 }
 
 void init_escape(void) BANKED
 {
-	ESCAPE_TRUE;
 	switch_song();
 
 	write_text(0b11, 0b1001, "BOMB ACTIVATED");
