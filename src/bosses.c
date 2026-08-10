@@ -423,15 +423,19 @@ void boss_update(void) BANKED
 		break;
 
 	default:
-		if (ESCAPE)
+		if (!(ESCAPE))
 			move_metasprite_ex(
-				META_DR_AGON_PANIC, 0b1000, ((sys_time & 0b10000) ? S_FLIPX : 0), 
-				0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+				META_DR_AGON, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+			);
+
+		else if (sys_time & 0b10000)
+			move_metasprite_flipx(
+				META_DR_AGON_PANIC, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
 			);
 
 		else
 			move_metasprite_ex(
-				META_DR_AGON, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
+				META_DR_AGON_PANIC, 0b1000, 0, 0b1000, boss_pos_x + 0b1000, boss_pos_y + 0b10000
 			);
 	}
 }
@@ -441,5 +445,7 @@ void init_escape(void) BANKED
 	switch_song();
 
 	write_text(0b11, 0b1001, "BOMB ACTIVATED");
-	write_text(0b10, 0b1010, "GET OUT NOW");
+	write_text(0b100, 0b1010, "GET OUT NOW");
+
+	ESCAPE_TRUE;
 }

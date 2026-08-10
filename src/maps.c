@@ -955,6 +955,9 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = (ESCAPE) ? 0b11000 : 0b1101000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1110)) {
+			boss_pos_x = 0;
+			boss_pos_y = 0b11111000;
+
 			top_map = FP(MAP_TOWER_1111);
 			bottom_map = FP(MAP_TOWER_1101);
 
@@ -962,19 +965,26 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = (ESCAPE) ? 0b1000 : 0b10001000;
 			
 		} else {
+			cur_checkpoint = 0b10;
+			boss_init_pos_x = 0b1010000;
+			boss_init_pos_y = 0b110000;
+
 			top_map = NULL;
 			bottom_map = FP(MAP_TOWER_1110);
 
 			init_pos_x = 0b111000;
 			init_pos_y = 0b1011000;
 
-			ESCAPE_TRUE;
+			init_boss();
 		}
 	}
 }
 
 void map_update(void) NONBANKED
 {
+	if (!(ESCAPE || JUMPING) && cur_map == FP(MAP_TOWER_1111))
+		init_escape();
+
 	if (pos_x > SCREEN_SIZE_X && pos_x <= 0b11000000) {
 		if (cur_map == FP(MAP_TOWER_0_ALT)) {
 			init_state(ENDING_STATE);

@@ -158,7 +158,7 @@ void init_level(const Level LEVEL)
 		SWITCH_ROM(BANK(BKG_TOWER));
 		set_bkg_1bpp_data(0, 0b10, BKG_TOWER);
 		SWITCH_ROM(BANK(SPR_DR_AGON));
-		set_sprite_1bpp_data(0b1000, 0b100, SPR_DR_AGON);
+		set_sprite_1bpp_data(0b1000, 0b101, SPR_DR_AGON);
 
 		num_solid_tiles = 0b111;
 
