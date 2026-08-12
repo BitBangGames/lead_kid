@@ -45,7 +45,6 @@ typedef enum {
 } State;
 
 extern uint8_t new_save, options, lv_clears, lv_p_ranks;
-extern uint64_t deaths;
 
 extern const uint8_t SCREEN_SIZE_X, SCREEN_SIZE_Y;
 

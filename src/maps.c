@@ -987,7 +987,7 @@ void map_update(void) NONBANKED
 
 	if (pos_x > SCREEN_SIZE_X && pos_x <= 0b11000000) {
 		if (cur_map == FP(MAP_TOWER_0_ALT)) {
-			init_state(ENDING_STATE);
+			init_state(LV_CLEAR_STATE);
 
 		} else {
 			just_paused = 0;

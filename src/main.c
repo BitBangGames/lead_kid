@@ -237,12 +237,15 @@ void init_state(const State STATE)
 		break;
 
 	case ENDING_STATE:
-		lv_clears |= (1 << cur_level);
-		if (P_RANK)
-			lv_p_ranks |= (1 << cur_level);
+		HIDE_SPRITES;
+		HIDE_WIN;
 
-		break;
-		
+		SWITCH_ROM(BANK(BKG_TITLE_SCREEN));
+		set_bkg_1bpp_data(0, 0b10011, BKG_TITLE_SCREEN);
+		INIT_SONG(MUS_TITLE)
+		SWITCH_ROM(BANK(MAP_ENDING));
+		cur_map = FP(MAP_ENDING);
+		set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_ENDING);
 	}
 }
 
@@ -256,7 +259,6 @@ void main(void)
 		options = 0b11;
 		lv_clears = 0;
 		lv_p_ranks = 0;
-		deaths = 0;
 	}
 
 	#ifdef DEBUG
@@ -300,7 +302,7 @@ void main(void)
 				PLAY_SOUND(SFX_DAMAGE);
 			}
 
-			if (joy & (J_A | J_START)) {
+			if (joy & (J_A | J_START) && !(joy_prev & (J_A | J_START))) {
 				HIDE_BKG;
 				
 				SWITCH_ROM(BANK(BKG_P_RANK));
@@ -473,10 +475,29 @@ void main(void)
 
 			if (lv_clear_timer == (P_RANK ? LV_CLEAR_TIMER_MAX << 1 : LV_CLEAR_TIMER_MAX)) {
 				lv_clear_timer = 0;
-				if ((lv_p_ranks & 0b111111) == 0b111111)
+				if (cur_level == TOWER)
+					init_state(ENDING_STATE);
+				else if ((lv_p_ranks & 0b111111) == 0b111111)
 					init_state(TITLE_STATE);
 				else
 					init_state(LV_SEL_STATE);
+			}
+
+			break;
+
+		case ENDING_STATE:
+			if (joy & (J_A | J_B | J_START) && !(joy_prev & (J_A | J_B | J_START))) {
+				if (cur_map == FP(MAP_ENDING)) {
+					SWITCH_ROM(BANK(MAP_ENDING_ALT));
+					set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_ENDING_ALT);
+					cur_map = FP(MAP_ENDING_ALT);
+					PLAY_SOUND(SFX_BOSS_DMG);
+
+					write_text(0, 1, "Thanks for Playing");
+
+				} else {
+					init_state(TITLE_STATE);
+				}
 			}
 		}
 

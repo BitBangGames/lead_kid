@@ -442,8 +442,6 @@ void boss_update(void) BANKED
 
 void init_escape(void) BANKED
 {
-	switch_song();
-
 	write_text(0b11, 0b1001, "BOMB ACTIVATED");
 	write_text(0b100, 0b1010, "GET OUT NOW");
 
