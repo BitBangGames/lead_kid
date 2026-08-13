@@ -390,6 +390,10 @@ void main(void)
 				options ^= 1 << pause_idx;
 				opt_update(1 << pause_idx);
 
+				if (HALF_SPEED || INVINCIBLE) {
+					P_RANK_FALSE
+				}
+
 				if (1 << pause_idx == OPT_MUSIC)
 					rAUDTERM ^= 0b11101110;
 

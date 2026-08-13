@@ -1,5 +1,7 @@
 #pragma once
 
+#define TREASURE_ELIGIBLE !((P_RANK) || (HALF_SPEED) || (INVINCIBLE)) && damage == 0
+
 BANKREF_EXTERN(MAPS)
 
 void init_map_nb(const FAR_PTR MAP) NONBANKED;

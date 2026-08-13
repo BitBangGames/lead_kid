@@ -131,7 +131,7 @@ void init_map(const FAR_PTR MAP) BANKED
 		} else if (cur_map == FP(MAP_FACTORY_1011)) {
 			treasure_pos_x = 0b101000;
 			treasure_pos_y = 0b101000;
-			if (!(P_RANK) && damage == 0)
+			if (TREASURE_ELIGIBLE)
 				TREASURE_APPEAR_TRUE;
 
 			right_map = FP(MAP_FACTORY_1100);
@@ -304,7 +304,7 @@ void init_map(const FAR_PTR MAP) BANKED
 		} else if (cur_map == FP(MAP_SEAFLOOR_1100)) {
 			treasure_pos_x = 0b10001000;
 			treasure_pos_y = 0b110000;
-			if (!(P_RANK) && damage == 0)
+			if (TREASURE_ELIGIBLE)
 				TREASURE_APPEAR_TRUE;
 
 			right_map = FP(MAP_SEAFLOOR_1011);
@@ -510,7 +510,7 @@ void init_map(const FAR_PTR MAP) BANKED
 		} else if (cur_map == FP(MAP_POWER_PLANT_1111)) {
 			treasure_pos_x = 0b10000;
 			treasure_pos_y = 0b1111000;
-			if (!(P_RANK) && damage == 0)
+			if (TREASURE_ELIGIBLE)
 				TREASURE_APPEAR_TRUE;
 
 			right_map = NULL;
@@ -644,7 +644,7 @@ void init_map(const FAR_PTR MAP) BANKED
 		} else if (cur_map == FP(MAP_FUNHOUSE_1011)) {
 			treasure_pos_x = 0b1010000;
 			treasure_pos_y = 0b11000;
-			if (!(P_RANK) && damage == 0)
+			if (TREASURE_ELIGIBLE)
 				TREASURE_APPEAR_TRUE;
 			
 			right_map = NULL;
@@ -760,7 +760,7 @@ void init_map(const FAR_PTR MAP) BANKED
 
 			treasure_pos_x = 0b10010000;
 			treasure_pos_y = 0b10000;
-			if (!(P_RANK) && damage == 0)
+			if (TREASURE_ELIGIBLE)
 				TREASURE_APPEAR_TRUE;
 		
 			right_map = NULL;
@@ -845,7 +845,7 @@ void init_map(const FAR_PTR MAP) BANKED
 		if (cur_map == FP(MAP_TOWER_0)) {
 			treasure_pos_x = 0b1010000;
 			treasure_pos_y = 0b1100000;
-			if (!(P_RANK) && damage == 0)
+			if (TREASURE_ELIGIBLE)
 				TREASURE_APPEAR_TRUE;
 
 			top_map = FP(MAP_TOWER_1);
@@ -857,7 +857,7 @@ void init_map(const FAR_PTR MAP) BANKED
 		} else if (cur_map == FP(MAP_TOWER_0_ALT)) {
 			treasure_pos_x = 0b1010000;
 			treasure_pos_y = 0b1100000;
-			if (!(P_RANK) && damage == 0)
+			if (TREASURE_ELIGIBLE)
 				TREASURE_APPEAR_TRUE;
 
 			top_map = FP(MAP_TOWER_1);
