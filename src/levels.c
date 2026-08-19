@@ -30,6 +30,8 @@ void init_level(const Level LEVEL)
 	cur_level = LEVEL;
 	HIDE_SNAKEBALL
 	hide_sprites_range(0b100, MAX_HARDWARE_SPRITES);
+	if (cur_checkpoint == 0)
+		checkpoint_dmg = 0;
 	damage = checkpoint_dmg;
 
 	switch (cur_level) {
