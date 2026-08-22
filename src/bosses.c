@@ -271,8 +271,8 @@ void boss_update(void) BANKED
 
 	case SEAFLOOR:
 		if (BOSS_ATTACK) {
-			snakeball_pos_x += (pos_x < (SCREEN_SIZE_X >> 1)) ? ((int8_t)boss_hp - 0b1001)
-			: (0b1001 - boss_hp);
+			snakeball_pos_x += (pos_x < (SCREEN_SIZE_X >> 1)) ? ((int8_t)boss_hp - BOSS_SPEED_CAP)
+			: (BOSS_SPEED_CAP - boss_hp);
 			
 			if (snakeball_pos_x > SCREEN_SIZE_X) {
 				HIDE_SNAKEBALL
@@ -320,7 +320,7 @@ void boss_update(void) BANKED
 		break;
 
 	case POWER_PLANT:
-		for (uint8_t i = 0b1001; i > boss_hp; i--) {
+		for (uint8_t i = BOSS_SPEED_CAP; i > boss_hp; i--) {
 			boss_pos_x += (BOSS_PP_LEFT) ? -1 : 1;
 			boss_pos_y += (BOSS_PP_UP) ? -1 : 1;
 
@@ -378,8 +378,8 @@ void boss_update(void) BANKED
 				(boss_hp & 1) ? (BOSS_FLIPPED_TRUE)
 				: (BOSS_FLIPPED_FALSE);
 			}
-			(BOSS_FLIPPED) ? (boss_pos_x -= (0b1001 - boss_hp))
-			: (boss_pos_x += (0b1001 - boss_hp));
+			(BOSS_FLIPPED) ? (boss_pos_x -= (BOSS_SPEED_CAP - boss_hp))
+			: (boss_pos_x += (BOSS_SPEED_CAP - boss_hp));
 
 			if (boss_pos_x > 0b10001000 || boss_pos_x < 0b11000) {
 				hurt_boss();

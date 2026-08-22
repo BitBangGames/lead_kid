@@ -1,6 +1,7 @@
 #pragma once
 
-#define BOSS_HP_MAX 0b1000
+#define BOSS_HP_MAX 0b100
+#define BOSS_SPEED_CAP 0b101
 #define BOSS_ATTACK boss_state & 1
 #define BOSS_ATTACK_TRUE boss_state |= 1
 #define BOSS_ATTACK_FALSE boss_state &= ~(1)
