@@ -931,7 +931,7 @@ void init_map(const FAR_PTR MAP) BANKED
 			bottom_map = FP(MAP_TOWER_1001);
 
 			init_pos_x = 0b1001000;
-			init_pos_y = 0b1100000;
+			init_pos_y = 0b1101000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1011)) {
 			top_map = FP(MAP_TOWER_1100);
@@ -944,8 +944,8 @@ void init_map(const FAR_PTR MAP) BANKED
 			top_map = FP(MAP_TOWER_1101);
 			bottom_map = (ESCAPE) ? FP(MAP_TOWER_0_ALT) : FP(MAP_TOWER_1011);
 
-			init_pos_x = 0b10010000;
-			init_pos_y = 0b1111000;
+			init_pos_x = 0b1101000;
+			init_pos_y = 0b1010000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1101)) {
 			top_map = FP(MAP_TOWER_1110);
