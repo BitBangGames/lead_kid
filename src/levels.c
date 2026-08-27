@@ -202,6 +202,9 @@ void switch_song(void)
 		case FUNHOUSE:
 			INIT_SONG(MUS_FUNHOUSE)
 			break;
+
+		default:
+			INIT_SONG(MUS_TOWER)
 		}
 	}
 }
