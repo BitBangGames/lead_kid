@@ -33,6 +33,7 @@ void init_level(const Level LEVEL)
 	if (cur_checkpoint == 0)
 		checkpoint_dmg = 0;
 	damage = checkpoint_dmg;
+	ESCAPE_FALSE;
 
 	switch (cur_level) {
 	case FACTORY:
@@ -149,9 +150,9 @@ void init_level(const Level LEVEL)
 			break;
 
 		default:
-			cur_map = FP(MAP_DUMP_110);
-			init_pos_x = 0b1110000;
-			init_pos_y = 0b101000;
+			cur_map = FP(MAP_DUMP_111);
+			init_pos_x = 0b10011000;
+			init_pos_y = 0b1111000;
 		}
 
 		break;
@@ -163,8 +164,6 @@ void init_level(const Level LEVEL)
 		set_sprite_1bpp_data(0b1000, 0b101, SPR_DR_AGON);
 
 		num_solid_tiles = 0b111;
-
-		ESCAPE_FALSE;
 
 		cur_map = FP(MAP_TOWER_0);
 		init_pos_x = 0b110000;
@@ -181,18 +180,16 @@ void init_level(const Level LEVEL)
 
 void switch_song(void)
 {
-	// if (ESCAPE_TRUE), play escape song
-	if (cur_checkpoint == 0b10) {
+	if (cur_level == TOWER) {
+		INIT_SONG(MUS_TOWER);
+
+	} else if (cur_checkpoint == 0b10) {
 		INIT_SONG(MUS_BOSS)
 
 	} else {
 		switch (cur_level) {
 		case FACTORY:
 			INIT_SONG(MUS_FACTORY)
-			break;
-
-		case SEAFLOOR:
-			INIT_SONG(MUS_SEAFLOOR)
 			break;
 
 		case POWER_PLANT:
@@ -204,7 +201,7 @@ void switch_song(void)
 			break;
 
 		default:
-			INIT_SONG(MUS_TOWER)
+			INIT_SONG(MUS_SEAFLOOR)
 		}
 	}
 }

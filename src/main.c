@@ -20,6 +20,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 #include <gbdk/far_ptr.h>
 #include <gbdk/metasprites.h>
 #include <string.h>
+#include <rand.h>
 
 #include "sfxplayer.h"
 #include "hUGEDriver.h"
@@ -58,6 +59,12 @@ void play_music(void)
 	saved_bank = CURRENT_BANK;
 	SWITCH_ROM(FAR_SEG(cur_song));
 	hUGE_dosound();
+
+	if (cur_state == GAME_STATE && (ESCAPE)) {
+		for (uint8_t i = 0; i < rand(); i++)
+			hUGE_dosound();
+	}
+
 	SWITCH_ROM(saved_bank);
 }
 
@@ -239,6 +246,7 @@ void init_state(const State STATE)
 	case ENDING_STATE:
 		HIDE_SPRITES;
 		HIDE_WIN;
+		HIDE_BKG;
 
 		SWITCH_ROM(BANK(BKG_TITLE_SCREEN));
 		set_bkg_1bpp_data(0, 0b10011, BKG_TITLE_SCREEN);
@@ -246,6 +254,7 @@ void init_state(const State STATE)
 		SWITCH_ROM(BANK(MAP_ENDING));
 		cur_map = FP(MAP_ENDING);
 		set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_ENDING);
+		SHOW_BKG;
 	}
 }
 

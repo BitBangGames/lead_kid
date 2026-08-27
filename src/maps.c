@@ -756,8 +756,6 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b11000;
 
 		} else if (cur_map == FP(MAP_DUMP_110)) {
-			checkpoint_update();
-
 			treasure_pos_x = 0b10010000;
 			treasure_pos_y = 0b10000;
 			if (TREASURE_ELIGIBLE)
@@ -772,6 +770,8 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b101000;
 
 		} else if (cur_map == FP(MAP_DUMP_111)) {
+			checkpoint_update();
+
 			right_map = FP(MAP_DUMP_110);
 			left_map = NULL;
 			top_map = FP(MAP_DUMP_1000);
@@ -855,11 +855,6 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b1100000;
 		
 		} else if (cur_map == FP(MAP_TOWER_0_ALT)) {
-			treasure_pos_x = 0b1010000;
-			treasure_pos_y = 0b1100000;
-			if (TREASURE_ELIGIBLE)
-				TREASURE_APPEAR_TRUE;
-
 			top_map = FP(MAP_TOWER_1);
 			bottom_map = NULL;
 
@@ -987,6 +982,7 @@ void map_update(void) NONBANKED
 
 	if (pos_x > SCREEN_SIZE_X && pos_x <= 0b11000000) {
 		if (cur_map == FP(MAP_TOWER_0_ALT)) {
+			ESCAPE_FALSE;
 			init_state(LV_CLEAR_STATE);
 
 		} else {
