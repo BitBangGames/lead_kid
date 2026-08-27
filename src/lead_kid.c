@@ -51,10 +51,11 @@ int8_t vel_y;
 
 void take_damage(void)
 {
+	if (damage < UINT8_MAX)
+		damage++;
+	
 	if (!(INVINCIBLE)) {
 		PLAY_SOUND(SFX_DAMAGE);
-		if (damage < UINT8_MAX)
-			damage++;
 		TREASURE_APPEAR_FALSE
 		P_RANK_FALSE
 		delay(0b100000000);

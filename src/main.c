@@ -60,10 +60,8 @@ void play_music(void)
 	SWITCH_ROM(FAR_SEG(cur_song));
 	hUGE_dosound();
 
-	if (cur_state == GAME_STATE && (ESCAPE)) {
-		for (uint8_t i = 0; i < rand(); i++)
-			hUGE_dosound();
-	}
+	if (cur_state == GAME_STATE && (ESCAPE) && (sys_time & 1))
+		hUGE_dosound();
 
 	SWITCH_ROM(saved_bank);
 }
