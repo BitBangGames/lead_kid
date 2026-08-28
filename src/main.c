@@ -242,7 +242,6 @@ void init_state(const State STATE)
 		break;
 
 	case ENDING_STATE:
-		HIDE_SPRITES;
 		HIDE_WIN;
 		HIDE_BKG;
 
