@@ -94,14 +94,14 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b1111000;
 
 		} else if (cur_map == FP(MAP_FACTORY_111)) {
+			checkpoint_update();
+
 			right_map = FP(MAP_FACTORY_1000);
 			left_map = FP(MAP_FACTORY_110);
 			top_map = NULL;
 			bottom_map = NULL;
 
 		} else if (cur_map == FP(MAP_FACTORY_1000)) {
-			checkpoint_update();
-
 			right_map = FP(MAP_FACTORY_1001);
 			left_map = FP(MAP_FACTORY_111);
 			top_map = NULL;
