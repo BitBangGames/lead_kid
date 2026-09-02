@@ -436,7 +436,6 @@ void main(void)
 
 				case 1:
 					cur_checkpoint = 0;
-					checkpoint_dmg = 0;
 					restart_from_checkpoint();
 					break;
 

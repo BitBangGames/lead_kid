@@ -32,6 +32,7 @@ void init_level(const Level LEVEL)
 	hide_sprites_range(0b100, MAX_HARDWARE_SPRITES);
 	if (cur_checkpoint == 0)
 		checkpoint_dmg = 0;
+		checkpoint_reached = 0;
 	damage = checkpoint_dmg;
 	ESCAPE_FALSE;
 
