@@ -46,7 +46,7 @@ const metasprite_t META_LK_WALK2[] = {
 
 uint8_t pos_x, pos_y, joy, joy_prev, lk_state, damage, jump_buf,
 coyote_time, init_pos_x, init_pos_y, checkpoint_dmg, cur_tile,
-collided, collided_prev;
+collided, collided_prev, bonked, bonked_prev;
 int8_t vel_y;
 
 void take_damage(void)
@@ -153,6 +153,8 @@ void lead_kid_update(void)
 
 	collided_prev = collided;
 	collided = 0;
+	bonked_prev = bonked;
+	bonked = 0;
 
 	if ((cur_map_ptr[tile_index(pos_x, pos_y + 0b110)] == SPIKE_UP_TILE ||
 	cur_map_ptr[tile_index(pos_x - 0b111, pos_y)] == SPIKE_LEFT_TILE ||
@@ -165,6 +167,10 @@ void lead_kid_update(void)
 		if ((is_solid(pos_x, pos_y - 0b111)
 		|| is_solid(pos_x + 0b101, pos_y - 0b111)
 		|| is_solid(pos_x - 0b110, pos_y - 0b111)) && vel_y < 1) {
+			bonked = 1;
+		}
+
+		if (bonked && !(bonked_prev)) {
 			PLAY_SOUND(SFX_BONK);
 			vel_y = ~(vel_y);
 		}
