@@ -26,7 +26,6 @@ void restart_from_checkpoint(void)
 		P_RANK_FALSE
 	}
 
-
 	init_level(cur_level);
 }
 
