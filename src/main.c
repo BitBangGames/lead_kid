@@ -436,6 +436,7 @@ void main(void)
 
 				case 1:
 					cur_checkpoint = 0;
+					p_rank_on_checkpoint = 0
 					restart_from_checkpoint();
 					break;
 

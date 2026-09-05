@@ -7,6 +7,8 @@
 
 BANKREF_EXTERN(MAPS)
 
+extern uint8_t checkpoint_reached, p_rank_on_checkpoint;
+
 void init_map_nb(const FAR_PTR MAP) NONBANKED;
 void init_map(const FAR_PTR MAP) BANKED;
 void map_update(void) NONBANKED;

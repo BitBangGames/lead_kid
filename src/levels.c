@@ -20,7 +20,12 @@ uint8_t cur_checkpoint, num_solid_tiles;
 void restart_from_checkpoint(void)
 {
 	TREASURE_APPEAR_FALSE
-	P_RANK_FALSE
+	if (p_rank_on_checkpoint) {
+		P_RANK_TRUE
+	} else {
+		P_RANK_FALSE
+	}
+
 
 	init_level(cur_level);
 }
@@ -30,9 +35,11 @@ void init_level(const Level LEVEL)
 	cur_level = LEVEL;
 	HIDE_SNAKEBALL
 	hide_sprites_range(0b100, MAX_HARDWARE_SPRITES);
-	if (cur_checkpoint == 0)
+	if (cur_checkpoint == 0) {
 		checkpoint_dmg = 0;
 		checkpoint_reached = 0;
+		p_rank_on_checkpoint = 0;
+	}
 	damage = checkpoint_dmg;
 	ESCAPE_FALSE;
 
