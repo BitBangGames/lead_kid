@@ -164,7 +164,7 @@ void init_level(const Level LEVEL)
 
 		break;
 
-	case TOWER:
+	default:
 		SWITCH_ROM(BANK(BKG_TOWER));
 		set_bkg_1bpp_data(0, 0b10, BKG_TOWER);
 		SWITCH_ROM(BANK(SPR_DR_AGON));
@@ -172,9 +172,18 @@ void init_level(const Level LEVEL)
 
 		num_solid_tiles = 0b111;
 
-		cur_map = FP(MAP_TOWER_0);
-		init_pos_x = 0b110000;
-		init_pos_y = 0b1100000;
+		switch (cur_checkpoint) {
+		case 0:
+			cur_map = FP(MAP_TOWER_0);
+			init_pos_x = 0b110000;
+			init_pos_y = 0b1100000;
+			break;
+
+		default:
+			cur_map = FP(MAP_TOWER_1000);
+			init_pos_x = 0b1110000;
+			init_pos_y = 0b1111000;
+		}
 	}
 	
 	pos_x = init_pos_x;

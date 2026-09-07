@@ -915,6 +915,8 @@ void init_map(const FAR_PTR MAP) BANKED
 			init_pos_y = 0b1110000;
 			
 		} else if (cur_map == FP(MAP_TOWER_1000)) {
+			checkpoint_update();
+			
 			top_map = FP(MAP_TOWER_1001);
 			bottom_map = FP(MAP_TOWER_111);
 
