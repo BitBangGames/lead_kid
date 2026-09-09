@@ -20,7 +20,7 @@ uint8_t cur_checkpoint, num_solid_tiles;
 void restart_from_checkpoint(void)
 {
 	TREASURE_APPEAR_FALSE
-	if (p_rank_on_checkpoint) {
+	if (p_rank_on_checkpoint && !((INVINCIBLE) || (HALF_SPEED))) {
 		P_RANK_TRUE
 	} else {
 		P_RANK_FALSE
