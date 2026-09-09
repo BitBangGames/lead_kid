@@ -1,6 +1,6 @@
 #pragma once
 
-#define DEBUG "Wow, you just 100%ed the game!"
+//#define DEBUG "Wow, you just 100%ed the game!"
 
 #define LV_CLEAR_TIMER_MAX 0b11000000
 

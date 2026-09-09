@@ -181,7 +181,7 @@ void init_level(const Level LEVEL)
 
 		default:
 			cur_map = FP(MAP_TOWER_1000);
-			init_pos_x = 0b1110000;
+			init_pos_x = 0b1101000;
 			init_pos_y = 0b1111000;
 		}
 	}
