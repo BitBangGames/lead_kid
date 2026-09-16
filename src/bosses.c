@@ -170,6 +170,8 @@ void init_boss(void) NONBANKED
 {
 	if (just_paused == 0) {
 		boss_hp = BOSS_HP_MAX;
+		if (cur_level == FACTORY)
+			boss_hp++;
 		BOSS_ATTACK_FALSE;
 		boss_pos_x = boss_init_pos_x;
 		boss_pos_y = boss_init_pos_y;
@@ -182,6 +184,7 @@ void init_boss(void) NONBANKED
 	switch (cur_level) {
 	case FACTORY:
 		boss_sprite = META_BOSS_FACTORY_HURT;
+		BOSS_ATTACK_TRUE;
 		break;
 
 	case SEAFLOOR:
@@ -229,8 +232,8 @@ void boss_update(void) BANKED
 			boss_pos_y += 0b100;
 
 			if (boss_pos_y + (boss_height >> 1) >= BOSS_FACTORY_FLOOR_POS) {
-				if ((boss_pos_x - (boss_width >> 1)) <= 0b11000
-				|| boss_pos_x + (boss_width >> 1) >= (SCREEN_SIZE_X - 0b11000)) {
+				if ((boss_pos_x - (boss_width >> 1)) <= 0b101000
+				|| boss_pos_x + (boss_width >> 1) >= (SCREEN_SIZE_X - 0b101000)) {
 					hurt_boss();
 
 				} else {
