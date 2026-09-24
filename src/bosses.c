@@ -400,12 +400,12 @@ void boss_update(void) BANKED
 
 	case DUMP:
 		if (MOVING || JUMPING) {
-			boss_pos_x++;
+			boss_pos_x += 0b100;
 
 		} else {
 			(rand() & 1) ? (boss_pos_x++) : (boss_pos_x--);
 
-			if (!(sys_time & 0b1111))
+			if (!(sys_time & 0b11111))
 				boss_pos_y++;
 		}
 
