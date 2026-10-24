@@ -1,6 +1,6 @@
 #pragma once
 
-#define TREASURE_ELIGIBLE !((P_RANK) || (HALF_SPEED) || (INVINCIBLE)) \
+#define TREASURE_ELIGIBLE !((P_RANK) || (INVINCIBLE)) \
 && damage == 0 \
 && (abs((int16_t)pos_x - (int16_t)treasure_pos_x) >= 0b1000 \
 || abs((int16_t)pos_y - (int16_t)treasure_pos_y) >= 0b1000)

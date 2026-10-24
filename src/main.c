@@ -164,10 +164,7 @@ void init_state(const State STATE)
 		write_text(0b10, PAUSE_IDXS[1], "Sound Effects");
 		opt_update(OPT_SFX);
 
-		write_text(0b10, PAUSE_IDXS[0b10], "Half Speed");
-		opt_update(OPT_HALF_SPEED);
-
-		write_text(0b10, PAUSE_IDXS[0b11], "Invincible");
+		write_text(0b10, PAUSE_IDXS[0b10], "Practice Mode");
 		opt_update(OPT_INVINC);
 
 		pause_idx = 0;
@@ -369,9 +366,6 @@ void main(void)
 				restart_from_checkpoint();
 			}
 
-			if (HALF_SPEED)
-				vsync();
-
 			break;
 
 		case OPTIONS_STATE:
@@ -382,13 +376,13 @@ void main(void)
 
 			if (joy & J_DOWN && !(joy_prev & J_DOWN)) {
 				set_bkg_tile_xy(0, PAUSE_IDXS[pause_idx], 0b100000);
-				pause_idx = (pause_idx == 0b11) ? 0 : pause_idx + 1;
+				pause_idx = (pause_idx == 0b10) ? 0 : pause_idx + 1;
 				set_bkg_tile_xy(0, PAUSE_IDXS[pause_idx], 0b1111111);
 			}
 
 			if (joy & J_UP && !(joy_prev & J_UP)) {
 				set_bkg_tile_xy(0, PAUSE_IDXS[pause_idx], 0b100000);
-				pause_idx = (pause_idx == 0) ? 0b11 : pause_idx - 1;
+				pause_idx = (pause_idx == 0) ? 0b10 : pause_idx - 1;
 				set_bkg_tile_xy(0, PAUSE_IDXS[pause_idx], 0b1111111);
 			}
 
@@ -396,7 +390,7 @@ void main(void)
 				options ^= 1 << pause_idx;
 				opt_update(1 << pause_idx);
 
-				if (HALF_SPEED || INVINCIBLE) {
+				if (INVINCIBLE) {
 					P_RANK_FALSE
 				}
 

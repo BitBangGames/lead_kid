@@ -6,13 +6,10 @@
 
 #define OPT_MUSIC 1
 #define OPT_SFX 0b10
-#define OPT_HALF_SPEED 0b100
-#define OPT_INVINC 0b1000
-#define OPT_QUICK 0b10000
+#define OPT_INVINC 0b100
 
 #define MUSIC_ON options & OPT_MUSIC
 #define SFX_ON options & OPT_SFX
-#define HALF_SPEED options & OPT_HALF_SPEED
 #define INVINCIBLE options & OPT_INVINC
 
 #define PLAY_SOUND(s) sfx_set_sample(BANK(s), s)
