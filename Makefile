@@ -11,9 +11,9 @@ LCC = $(GBDK_HOME)/bin/lcc
 
 # You can set flags for LCC here
 LCCFLAGS += -autobank -Iinclude -Wf--Werror -Wl-llib/hUGEDriver.lib \
--Wm-yn"LEAD KID" -Wm-ya1 -Wm-yt0x1b
+-Wm-yn"LEAD KID DEMO" -Wm-yt0x19
 
-DEBUG = yes
+#DEBUG = yes
 ifdef DEBUG
 	LCCFLAGS += -debug -Wb-ext=.rel
 endif
@@ -22,7 +22,7 @@ ifndef DEBUG
 endif
 
 # You can set the name of the .gb ROM file here
-PROJECTNAME = lead_kid
+PROJECTNAME = lead_kid_demo
 
 SRCDIR      = src
 OBJDIR      = obj
@@ -42,8 +42,8 @@ SAVEDFILE   = saved
 all:	prepare $(BINS)
 
 # Compile .c files in "src/" to .o object files
-$(OBJDIR)/$(SAVEDFILE).o:  $(SRCDIR)/$(SAVEDFILE).c
-	$(LCC) $(LCCFLAGS) -Wf-ba0 -c -o $@ $<
+#$(OBJDIR)/$(SAVEDFILE).o:  $(SRCDIR)/$(SAVEDFILE).c
+#	$(LCC) $(LCCFLAGS) -Wf-ba0 -c -o $@ $<
 
 $(OBJDIR)/%.o:	$(SRCDIR)/%.c
 	$(LCC) $(LCCFLAGS) -c -o $@ $<

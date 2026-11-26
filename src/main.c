@@ -135,9 +135,10 @@ void init_state(const State STATE)
 			set_bkg_tiles(0, 0, 0b10100, 0b10010, MAP_TITLE_SCREEN);
 		}
 
+		write_text(0b1000, 0b1100, "Demo");
 		write_text(0b1000, 0b1111, "2026");
 		write_text(0b10, 0b10000, "Bit Bang Games");
-		write_text(0, 0, "v0p5");
+		write_text(0, 0, "d2p0");
 		write_text(0, 1, "Code GPLv3");
 
 		INIT_SONG(MUS_TITLE)
@@ -254,15 +255,11 @@ void init_state(const State STATE)
 
 void main(void)
 {
-	ENABLE_RAM;
 	SWITCH_ROM(1);
-	SWITCH_RAM(0);
 
-	if (new_save) {
-		options = 0b11;
-		lv_clears = 0;
-		lv_p_ranks = 0;
-	}
+	options = 0b11;
+	lv_clears = 0;
+	lv_p_ranks = 0;
 
 	#ifdef DEBUG
 	new_save = 0;
@@ -271,11 +268,9 @@ void main(void)
 	#endif
 
 	rAUDENA = AUDENA_ON;
-	if (SFX_ON)
-		rAUDTERM |= 0b10001;
+	rAUDTERM |= 0b10001;
 	add_VBL((int_handler)sfx_play_isr);
-	if (MUSIC_ON)
-		rAUDTERM |= 0b11101110;
+	rAUDTERM |= 0b11101110;
 	add_VBL((int_handler)play_music);
 	rAUDVOL = 0b1110111;
 
@@ -326,13 +321,9 @@ void main(void)
 				SWITCH_ROM(BANK(SPR_TREASURE));
 				set_sprite_1bpp_data(0b101, 0b11, SPR_TREASURE);
 
-				if (new_save) {
-					cur_checkpoint = 0;
-					checkpoint_dmg = 0;
-					init_level(FACTORY);
-				} else {
-					init_state(LV_SEL_STATE);
-				}
+				cur_checkpoint = 0;
+				checkpoint_dmg = 0;
+				init_level(FACTORY);
 
 				SHOW_BKG;
 			}
@@ -435,7 +426,7 @@ void main(void)
 					break;
 
 				case 0b10:
-					(lv_clears & 1) ? init_state(LV_SEL_STATE) : PLAY_SOUND(SFX_BONK);
+					PLAY_SOUND(SFX_BONK);
 					break;
 
 				case 0b11:
@@ -479,12 +470,7 @@ void main(void)
 
 			if (lv_clear_timer == (P_RANK ? LV_CLEAR_TIMER_MAX << 1 : LV_CLEAR_TIMER_MAX)) {
 				lv_clear_timer = 0;
-				if (cur_level == TOWER)
-					init_state(ENDING_STATE);
-				else if ((lv_p_ranks & 0b111111) == 0b111111)
-					init_state(TITLE_STATE);
-				else
-					init_state(LV_SEL_STATE);
+				init_state(TITLE_STATE);
 			}
 
 			break;
