@@ -137,7 +137,7 @@ void init_state(const State STATE)
 
 		write_text(0b1000, 0b1111, "2026");
 		write_text(0b10, 0b10000, "Bit Bang Games");
-		write_text(0, 0, "v0p5");
+		write_text(0, 0, "v1p0");
 		write_text(0, 1, "Code GPLv3");
 
 		INIT_SONG(MUS_TITLE)

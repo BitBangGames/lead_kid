@@ -13,7 +13,7 @@ LCC = $(GBDK_HOME)/bin/lcc
 LCCFLAGS += -autobank -Iinclude -Wf--Werror -Wl-llib/hUGEDriver.lib \
 -Wm-yn"LEAD KID" -Wm-ya1 -Wm-yt0x1b
 
-DEBUG = yes
+#DEBUG = yes
 ifdef DEBUG
 	LCCFLAGS += -debug -Wb-ext=.rel
 endif
